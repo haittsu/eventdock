@@ -1,0 +1,13 @@
+{
+  "name": "eventdock-server",
+  "version": "1.0.0",
+  "description": "Backend server for EventDock",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
