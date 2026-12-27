@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventDock</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>EventDock</h1>
+      <p class="subtitle">Local meetups, workshops, and tech talks</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+    <section class="card">
+      <h2 id="form-title">Create Event</h2>
+      <form id="event-form" class="form-grid" novalidate>
+        <input type="hidden" id="event-id">
+
+        <label class="field">
+          <span>Title</span>
+          <input type="text" id="title" name="title" placeholder="Frontend Performance Meetup">
+        </label>
+
+        <label class="field">
+          <span>Category</span>
+          <input type="text" id="category" name="category" placeholder="meetup / workshop / talk">
+        </label>
+
+        <label class="field">
+          <span>Location</span>
+          <input type="text" id="location" name="location" placeholder="Hub Hall A">
+        </label>
+
+        <label class="field">
+          <span>Capacity</span>
+          <input type="number" id="capacity" name="capacity" placeholder="40">
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary">Create</button>
+          <button type="button" id="cancel-btn" class="btn btn-secondary hidden">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="toolbar">
+      <form id="filter-form" class="card toolbar-box" novalidate>
+        <h3>Filter Events</h3>
+        <div class="inline-row">
+          <input type="text" id="search-input" placeholder="Search title or location...">
+          <input type="number" id="limit-input" placeholder="Limit">
+          <button type="submit" class="btn btn-primary">Apply</button>
+          <button type="button" id="reset-filter-btn" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+
+      <form id="lookup-form" class="card toolbar-box" novalidate>
+        <h3>Find by ID</h3>
+        <div class="inline-row">
+          <input type="text" id="lookup-id-input" placeholder="Event ID (e.g. 1 or 999)">
+          <button type="submit" class="btn btn-primary">Find</button>
+        </div>
+        <div id="lookup-result" class="lookup-result hidden"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Events</h2>
+      <div id="events-list" class="events-list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
